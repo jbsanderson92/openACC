@@ -1,0 +1,21 @@
+# Never upload firmware images, calibration dumps, or disassembly projects
+*.bin
+*.BIN
+*.gbf
+*.GBF
+*.utl
+*.UTL
+*.rom
+*.ROM
+*.hex
+*.s19
+*.srec
+*.elf
+*.gzf
+*.gpr
+*.rep/
+MIUbinary/
+latest SPS module dump/
+SPS_Module_Dump/
+.DS_Store
+Thumbs.db
