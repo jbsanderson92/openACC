@@ -91,7 +91,7 @@ On the `MC9S12DG128` (`HCS-12`), paged flash addresses map linearly via `linear_
 | `16`–`17` | **`0x310`**, `0x290` | `7, 4` | `0x23AB`–`0x23B5` | ICM2 metric/imperial units (`0x310` `b0[5:4]`), customizations & CIM stalks |
 | `18` | **`0x245`** | `8` | ISO-TP RX | Tester — **Physical GMLAN Diagnostic & `0xAE` Control Request** |
 | `19`–`21` | `0x230`, `0x210`, **`0x170`** | `1, 6, 2` | `0x23A2`–`0x23AA` | Gear state, LHD/RHD (`0x210` `b5[7]`), **Engine Coolant Temp (`0x170` `b1 - 40 °C`)** |
-| `22`–`24` | `0x143`, **`0x108`**, `0x101` | `1, 6, 8` | `0x239B`–`0x23A1` | Engine RPM & vehicle speed (`0x108` ram-air compensation) & functional diag (`0x101`) |
+| `22`–`24` | `0x143`, **`0x108`**, `0x101` | `1, 6, 8` | `0x239B`–`0x23A1` | Engine RPM & vehicle speed (`0x108` ram-air compensation) & functional diag (`0x101`, `b0 = 0xFE`) |
 | `25`–`28` | `0x091`, `0x090`, `0x070`, **`0x060`** | `3, 1, 4, 2` | `0x2391`–`0x239A` | Brake, ISM, SRS airbag & **Master Ignition / Sleep (`0x060`)** |
 
 ---
@@ -117,7 +117,7 @@ On the `MC9S12DG128` (`HCS-12`), paged flash addresses map linearly via `linear_
 ### 5.1 Session & Keep-Alive Protocol (`0x245` → `0x645`)
 - Send ISO-TP Single Frames on I-Bus **`0x245`**: `[SF_Len] [0xAE] [CPID] [Val...]` (zero-padded to 8 bytes).
 - Positive reply on **`0x645`**: `02 EE [CPID] 00 00 00 00 00` (negative: `03 7F AE [NRC]`).
-- Transmit `TesterPresent` (`01 3E 00 ...` or silent `02 3E 80 ...`) on `0x245` every **`< 2000 ms`** while holding any override.
+- Transmit `TesterPresent` (`01 3E 00 ...` or silent `02 3E 80 ...`) on physical `0x245` (or `FE 01 3E ...` / `FE 02 3E 80 ...` on functional `0x101`) every **`< 2000 ms`** while holding any override.
 
 ### 5.2 Decoded CPID Control Table (`0x3BDE0` / `0x3BEDB`)
 
